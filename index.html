@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#eef1f6">
+<title>Essai — skills d'Emil Kowalski</title>
+<style>
+:root{
+  --ease-out:cubic-bezier(0.23,1,0.32,1);
+  --ease-in-out:cubic-bezier(0.77,0,0.175,1);
+  --ease-drawer:cubic-bezier(0.32,0.72,0,1);
+  --ink:#0d1220; --ink2:#5b6474; --ink3:#8a93a3; --line:rgba(13,18,32,.08);
+  --bg:#eef1f6; --card:#fff; --blue:#0a6cff; --green:#14a05a; --amber:#d98a00; --red:#e5484d; --violet:#7a5af8;
+  --shadow:0 0 0 1px rgba(13,18,32,.06),0 1px 2px rgba(13,18,32,.06),0 6px 16px -6px rgba(13,18,32,.12);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font:15px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;overscroll-behavior:none}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+.num{font-variant-numeric:tabular-nums}
+
+/* ---------- barre du haut (verre clair) ---------- */
+.top{position:sticky;top:0;z-index:20;padding:calc(env(safe-area-inset-top) + 10px) 16px 10px;
+  background:rgba(238,241,246,.62);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);
+  border-bottom:1px solid var(--line)}
+.top-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.top h1{font-size:22px;letter-spacing:-.02em;margin:0;font-weight:700}
+.top .sub{font-size:12px;color:var(--ink2)}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--green);font-weight:600}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--green);position:relative}
+.live i::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--green);animation:ping 1.8s var(--ease-out) infinite}
+@keyframes ping{from{transform:scale(1);opacity:.6}to{transform:scale(3);opacity:0}}
+
+/* bascule Avant / Après — clip-path sur une copie (règle "tabs" d'Emil) */
+.seg{position:relative;margin-top:10px;display:grid;grid-template-columns:1fr 1fr;background:rgba(13,18,32,.06);border-radius:11px;padding:2px;height:36px}
+.seg .row{display:grid;grid-template-columns:1fr 1fr;position:absolute;inset:2px}
+.seg .row button{display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:600;color:var(--ink2);border-radius:9px}
+.seg .row.hi{pointer-events:none;background:#fff;box-shadow:0 1px 3px rgba(13,18,32,.12);border-radius:9px;
+  clip-path:inset(0 50% 0 0 round 9px);transition:clip-path 260ms var(--ease-out)}
+.seg .row.hi button{color:var(--ink)}
+.seg .row.hi button.b{color:var(--red)} .seg .row.hi button.a{color:var(--blue)}
+body.after .seg .row.hi{clip-path:inset(0 0 0 50% round 9px)}
+.seg svg{width:14px;height:14px}
+
+/* ---------- contenu ---------- */
+main{padding:12px 16px calc(env(safe-area-inset-bottom) + 120px);max-width:520px;margin:0 auto}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.kpi{background:var(--card);border-radius:14px;padding:10px 12px;box-shadow:var(--shadow)}
+.kpi b{display:block;font-size:20px;letter-spacing:-.02em}
+.kpi span{font-size:11px;color:var(--ink2);display:flex;align-items:center;gap:5px}
+.kpi span i{width:6px;height:6px;border-radius:2px;display:inline-block}
+.section-t{display:flex;justify-content:space-between;align-items:baseline;margin:4px 2px 8px;font-size:13px;color:var(--ink2);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.section-t em{font-style:normal;text-transform:none;letter-spacing:0;font-weight:500;color:var(--ink3)}
+
+.list{display:flex;flex-direction:column;gap:8px}
+.truck{width:100%;display:grid;grid-template-columns:42px 1fr auto;gap:12px;align-items:center;text-align:left;
+  background:var(--card);border-radius:16px;padding:12px;box-shadow:var(--shadow)}
+.truck .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:#fff}
+.truck .ic svg{width:22px;height:22px}
+.truck .n{font-weight:650;letter-spacing:-.01em}
+.truck .m{font-size:12.5px;color:var(--ink2);display:flex;gap:6px;align-items:center;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip{font-size:11.5px;font-weight:650;padding:4px 8px;border-radius:999px;white-space:nowrap}
+.c-route{background:rgba(10,108,255,.1);color:var(--blue)}
+.c-load{background:rgba(217,138,0,.12);color:#a86a00}
+.c-stop{background:rgba(13,18,32,.06);color:var(--ink2)}
+.c-alert{background:rgba(229,72,77,.11);color:var(--red)}
+
+.diff{margin-top:18px;background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:4px 14px}
+.diff li{list-style:none;display:grid;grid-template-columns:22px 1fr;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}
+.diff li:last-child{border:0}
+.diff ul{margin:0;padding:0}
+.diff .k{font-weight:650}
+.diff .bf{color:var(--red)} .diff .af{color:var(--blue)}
+.diff .ix{width:22px;height:22px;border-radius:7px;background:rgba(10,108,255,.1);color:var(--blue);display:grid;place-items:center;font-size:12px;font-weight:700}
+.foot{font-size:11.5px;color:var(--ink3);margin:14px 2px 0}
+.foot a{color:var(--ink2)}
+
+/* ---------- MODE APRÈS : règles d'Emil ---------- */
+body.after .press{transition:transform 160ms var(--ease-out)}
+body.after .press:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){ body.after .truck:hover{box-shadow:0 0 0 1px rgba(13,18,32,.09),0 1px 2px rgba(13,18,32,.06),0 10px 22px -8px rgba(13,18,32,.18)} }
+body.after.enter .list .truck{animation:in 300ms var(--ease-out) both}
+body.after.enter .list .truck:nth-child(2){animation-delay:40ms}
+body.after.enter .list .truck:nth-child(3){animation-delay:70ms}
+body.after.enter .list .truck:nth-child(4){animation-delay:95ms}
+body.after.enter .list .truck:nth-child(5){animation-delay:115ms}
+body.after.enter .list .truck:nth-child(6){animation-delay:130ms}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+
+/* ---------- MODE AVANT : réglages par défaut typiques d'un agent ---------- */
+body.before .press{transition:all 300ms ease-in}
+body.before.enter .list .truck{animation:inBad 600ms ease-in both}
+@keyframes inBad{from{opacity:0;transform:scale(0)}}
+
+/* ---------- feuille du bas ---------- */
+.scrim{position:fixed;inset:0;z-index:40;background:rgba(9,12,20,.36);opacity:0;pointer-events:none}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;max-width:520px;margin:0 auto;background:#fff;
+  border-radius:22px 22px 0 0;padding:8px 16px calc(env(safe-area-inset-bottom) + 18px);box-shadow:0 -10px 40px -10px rgba(9,12,20,.25);
+  transform:translateY(105%);touch-action:none;will-change:transform}
+.sheet .grab{width:38px;height:5px;border-radius:3px;background:rgba(13,18,32,.18);margin:2px auto 10px}
+.sheet .hd{display:flex;align-items:center;gap:12px}
+.sheet .hd .ic{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;color:#fff}
+.sheet .hd .ic svg{width:24px;height:24px}
+.sheet h2{margin:0;font-size:19px;letter-spacing:-.02em}
+.sheet .hd .m{font-size:12.5px;color:var(--ink2)}
+.x{margin-left:auto;width:32px;height:32px;border-radius:50%;background:rgba(13,18,32,.06);display:grid;place-items:center;position:relative}
+.x::before{content:"";position:absolute;inset:-6px}
+.x svg{width:14px;height:14px}
+
+/* onglets de période */
+.tabs{position:relative;margin:14px 0 10px;height:34px}
+.tabs .row{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);background:rgba(13,18,32,.05);border-radius:10px}
+.tabs .row button{font-size:13px;font-weight:600;color:var(--ink2);border-radius:10px}
+.tabs .row.hi{background:var(--ink);pointer-events:none}
+.tabs .row.hi button{color:#fff}
+body.after .tabs .row.hi{transition:clip-path 240ms var(--ease-out)}
+body.before .tabs .row.hi{display:none}
+body.before .tabs .row button{transition:all 300ms ease-in}
+body.before .tabs .row button.on{background:var(--ink);color:#fff}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:#f5f7fa;border-radius:12px;padding:10px}
+.stat .v{font-size:22px;font-weight:700;letter-spacing:-.02em;display:block;height:28px;overflow:hidden}
+.stat .l{font-size:11.5px;color:var(--ink2)}
+body.after .stat .v.swap{animation:swap 220ms var(--ease-out)}
+@keyframes swap{from{opacity:.25;filter:blur(2px);transform:translateY(4px)}}
+
+.tl{margin:12px 0 4px;font-size:12.5px;color:var(--ink2)}
+.tl div{display:flex;gap:8px;align-items:center;padding:3px 0}
+.tl i{width:8px;height:8px;border-radius:50%;flex:none}
+
+.actions{display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px}
+.btn{height:48px;border-radius:14px;font-weight:650;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn svg{width:18px;height:18px}
+.btn.pri{background:var(--blue);color:#fff}
+.hold{position:relative;overflow:hidden;background:rgba(229,72,77,.09);color:var(--red);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.hold .fill{position:absolute;inset:0;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;gap:8px;clip-path:inset(0 100% 0 0)}
+body.after .hold .fill{transition:clip-path 200ms var(--ease-out)}
+body.after .hold.down .fill{clip-path:inset(0 0 0 0);transition:clip-path 1.4s linear}
+body.before .hold .fill{display:none}
+.hint{font-size:11.5px;color:var(--ink3);text-align:center;margin-top:2px}
+
+/* modale "avant" : centrée, scale(0), ease-in */
+body.before .sheet{top:50%;bottom:auto;left:16px;right:16px;border-radius:22px;padding-bottom:18px;
+  transform:translateY(-50%) scale(0);transition:all 400ms ease-in}
+body.before .sheet.open{transform:translateY(-50%) scale(1)}
+body.before .sheet .grab{visibility:hidden}
+body.before .scrim{transition:all 400ms ease-in}
+
+/* ---------- toasts ---------- */
+.toasts{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 18px);z-index:60;display:flex;justify-content:center;pointer-events:none}
+.toast{position:absolute;bottom:0;width:min(360px,calc(100% - 32px));background:#fff;border-radius:14px;padding:12px 14px;
+  box-shadow:0 0 0 1px rgba(13,18,32,.06),0 8px 26px -8px rgba(13,18,32,.28);display:flex;gap:10px;align-items:center;font-size:13.5px;pointer-events:auto;touch-action:none}
+.toast .ti{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;color:#fff;flex:none}
+.toast .ti svg{width:15px;height:15px}
+.toast small{display:block;color:var(--ink2);font-size:12px}
+body.after .toast{transition:transform 400ms ease,opacity 400ms ease}
+body.after .toast.dragging{transition:none}
+body.before .toasts{top:calc(env(safe-area-inset-top) + 12px);bottom:auto;flex-direction:column;align-items:center;gap:8px}
+body.before .toast{position:relative;animation:tBad 300ms ease-in}
+@keyframes tBad{from{transform:translateY(-120%) scale(0)}}
+
+@media (prefers-reduced-motion:reduce){
+  body.after.enter .list .truck{animation:fade 200ms ease both}
+  @keyframes fade{from{opacity:0}}
+  .live i::after{animation:none}
+}
+</style>
+</head>
+<body class="after enter">
+
+<header class="top">
+  <div class="top-row">
+    <div>
+      <h1>Flotte</h1>
+      <div class="sub">Démo fictive · skills d'Emil Kowalski</div>
+    </div>
+    <span class="live"><i></i>Direct</span>
+  </div>
+  <div class="seg" role="tablist" aria-label="Version">
+    <div class="row">
+      <button class="b" data-mode="before" role="tab"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg>Avant</button>
+      <button class="a" data-mode="after" role="tab"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg>Avec Emil</button>
+    </div>
+    <div class="row hi" aria-hidden="true">
+      <button class="b" tabindex="-1"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg>Avant</button>
+      <button class="a" tabindex="-1"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg>Avec Emil</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="kpis">
+    <div class="kpi"><b class="num">4/6</b><span><i style="background:var(--blue)"></i>en route</span></div>
+    <div class="kpi"><b class="num">212 t</b><span><i style="background:var(--amber)"></i>livrées auj.</span></div>
+    <div class="kpi"><b class="num">1</b><span><i style="background:var(--red)"></i>alerte</span></div>
+  </div>
+
+  <div class="section-t">Camions <em>touchez une carte</em></div>
+  <div class="list" id="list"></div>
+
+  <div class="diff">
+    <ul>
+      <li><span class="ix">1</span><div><span class="k">Appui</span> · <span class="bf">rien</span> → <span class="af">la carte s'enfonce (97 %, 160 ms)</span></div></li>
+      <li><span class="ix">2</span><div><span class="k">Arrivée de la liste</span> · <span class="bf">surgit de rien, lente</span> → <span class="af">cascade courte, décalages inégaux</span></div></li>
+      <li><span class="ix">3</span><div><span class="k">Fiche</span> · <span class="bf">modale qui gonfle du centre</span> → <span class="af">feuille iOS, suit le doigt, se jette vers le bas</span></div></li>
+      <li><span class="ix">4</span><div><span class="k">Onglets</span> · <span class="bf">couleur qui bave</span> → <span class="af">pastille découpée, couleurs nettes</span></div></li>
+      <li><span class="ix">5</span><div><span class="k">Action risquée</span> · <span class="bf">un clic suffit</span> → <span class="af">maintenir 1,4 s, relâcher annule vite</span></div></li>
+      <li><span class="ix">6</span><div><span class="k">Notifications</span> · <span class="bf">tombent du haut, s'empilent</span> → <span class="af">pile façon Sonner, glisser vers le bas pour fermer</span></div></li>
+    </ul>
+  </div>
+  <p class="foot">Données inventées. Règles : <a href="https://github.com/emilkowalski/skills" rel="noopener">github.com/emilkowalski/skills</a> (emil-design-eng, gestures, animate).</p>
+</main>
+
+<div class="scrim" id="scrim"></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t">
+  <div class="grab"></div>
+  <div class="hd">
+    <div class="ic" id="sh-ic"></div>
+    <div><h2 id="sh-t">—</h2><div class="m" id="sh-m"></div></div>
+    <button class="x press" id="sh-x" aria-label="Fermer"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+  </div>
+  <div class="tabs" id="tabs">
+    <div class="row"><button data-i="0">Jour</button><button data-i="1">Semaine</button><button data-i="2">Mois</button></div>
+    <div class="row hi" aria-hidden="true"><button tabindex="-1">Jour</button><button tabindex="-1">Semaine</button><button tabindex="-1">Mois</button></div>
+  </div>
+  <div class="stats">
+    <div class="stat"><span class="v num" id="s0">0</span><span class="l">voyages</span></div>
+    <div class="stat"><span class="v num" id="s1">0</span><span class="l">tonnes</span></div>
+    <div class="stat"><span class="v num" id="s2">0</span><span class="l">km</span></div>
+  </div>
+  <div class="tl" id="tl"></div>
+  <div class="actions">
+    <button class="btn pri press" id="ping"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3a5 5 0 0 0-5 5v3l-1.5 2.5h13L15 11V8a5 5 0 0 0-5-5zM8.5 16a1.6 1.6 0 0 0 3 0"/></svg>Envoyer un rappel au chauffeur</button>
+    <button class="btn hold press" id="hold"><span>Maintenir pour annuler le trajet</span><span class="fill" aria-hidden="true">Maintenir pour annuler le trajet</span></button>
+    <div class="hint" id="hint">Glissez la fiche vers le bas pour la fermer</div>
+  </div>
+</section>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script>
+const IC = {
+  truck:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h10v8H3zM13 10h4l3 3v2h-7z"/><circle cx="7" cy="17" r="1.8"/><circle cx="17" cy="17" r="1.8"/></svg>',
+  bell:'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3a5 5 0 0 0-5 5v3l-1.5 2.5h13L15 11V8a5 5 0 0 0-5-5z"/></svg>',
+  x:'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l8 8M14 6l-8 8"/></svg>'
+};
+const ST = {route:['En route','c-route','var(--blue)'],load:['Chargement','c-load','var(--amber)'],stop:['À l\'arrêt','c-stop','#8a93a3'],alert:['Arrêt long','c-alert','var(--red)']};
+const TRUCKS = [
+  {n:'Benne 03',p:'AB-312-KT',s:'route',w:'Carrière Nord → Chantier Ouest',u:'il y a 12 s',d:[[4,38,92],[23,214,540],[96,890,2210]]},
+  {n:'Benne 07',p:'CD-905-LM',s:'load',w:'Carrière Nord',u:'il y a 40 s',d:[[3,27,71],[19,176,468],[88,812,2034]]},
+  {n:'Benne 11',p:'EF-118-PR',s:'alert',w:'Arrêt 47 min · Route du Port',u:'il y a 2 min',d:[[2,18,55],[15,140,402],[70,655,1790]]},
+  {n:'Benne 14',p:'GH-640-SV',s:'route',w:'Dépôt Est → Carrière Sud',u:'il y a 8 s',d:[[5,46,118],[26,241,610],[104,968,2398]]},
+  {n:'Benne 19',p:'JK-271-BN',s:'stop',w:'Dépôt Est · pause',u:'il y a 5 min',d:[[1,9,22],[12,110,330],[61,570,1602]]},
+  {n:'Benne 22',p:'LM-083-ZW',s:'route',w:'Carrière Sud → Chantier Ouest',u:'il y a 20 s',d:[[4,37,96],[22,203,575],[93,860,2150]]},
+];
+const $ = s => document.querySelector(s);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const isAfter = () => document.body.classList.contains('after');
+
+// ---------- liste ----------
+const list = $('#list');
+list.innerHTML = TRUCKS.map((t,i)=>{const s=ST[t.s];return `<button class="truck press" data-i="${i}">
+  <span class="ic" style="background:${s[2]}">${IC.truck}</span>
+  <span style="min-width:0"><span class="n">${t.n}</span> <span class="m" style="display:inline;color:var(--ink3)">${t.p}</span>
+  <span class="m">${t.w}</span></span>
+  <span style="text-align:right"><span class="chip ${s[1]}">${s[0]}</span><span class="m" style="justify-content:flex-end">${t.u}</span></span></button>`}).join('');
+list.addEventListener('click', e => { const b = e.target.closest('.truck'); if (b) openSheet(+b.dataset.i); });
+
+// ---------- bascule de mode ----------
+function setMode(m, replay=true){
+  document.body.classList.toggle('after', m==='after');
+  document.body.classList.toggle('before', m==='before');
+  closeSheet(true);
+  $('#toasts').innerHTML=''; toasts.length=0;
+  if (replay){ document.body.classList.remove('enter'); void document.body.offsetWidth; document.body.classList.add('enter'); }
+  history.replaceState(null,'', m==='before' ? '#avant' : '#');
+}
+document.querySelectorAll('.seg .row:not(.hi) button').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
+if (location.hash==='#avant') setMode('before', true);
+
+// ---------- feuille ----------
+const sheet=$('#sheet'), scrim=$('#scrim');
+let cur=null, period=0, sheetOpen=false, y=0, raf=0;
+const H = () => sheet.offsetHeight;
+function paint(v){ y=v; sheet.style.transform=`translateY(${v}px)`; scrim.style.opacity = Math.max(0,Math.min(1,1 - v/H())); }
+function stopSpring(){ cancelAnimationFrame(raf); raf=0; }
+function currentY(){ const m=new DOMMatrixReadOnly(getComputedStyle(sheet).transform); return m.m42; }
+
+// ressort physique (lancé avec la vitesse du doigt) — interruptible : on le rattrape en vol
+function spring(to, v0, done){
+  stopSpring(); sheet.style.transition='none'; scrim.style.transition='none';
+  const k=reduce?600:340, c=2*Math.sqrt(k)*(reduce?1:0.86); let x=y, v=v0*1000, last=performance.now();
+  const step=now=>{ const dt=Math.min(0.032,(now-last)/1000); last=now;
+    const a=-k*(x-to)-c*v; v+=a*dt; x+=v*dt;
+    if (Math.abs(v)<8 && Math.abs(x-to)<0.5){ paint(to); raf=0; done&&done(); return; }
+    paint(x); raf=requestAnimationFrame(step); };
+  raf=requestAnimationFrame(step);
+}
+function fill(i){
+  const t=TRUCKS[i], s=ST[t.s];
+  $('#sh-ic').style.background=s[2]; $('#sh-ic').innerHTML=IC.truck;
+  $('#sh-t').textContent=t.n; $('#sh-m').innerHTML=`${t.p} · <span class="chip ${s[1]}" style="padding:2px 7px">${s[0]}</span>`;
+  $('#tl').innerHTML=`<div><i style="background:${s[2]}"></i>${t.w} · ${t.u}</div><div><i style="background:#c4cad4"></i>Dernier déchargement : Chantier Ouest, 09:42</div>`;
+  setPeriod(0,false);
+}
+function openSheet(i){
+  cur=i; fill(i); sheetOpen=true; sheet.classList.add('open'); scrim.style.pointerEvents='auto';
+  if (isAfter()){
+    stopSpring(); sheet.style.transition='none'; paint(H()+20); void sheet.offsetWidth;
+    // bouton = aucune force → aucun rebond : courbe iOS 500 ms
+    sheet.style.transition = reduce ? 'transform 200ms ease' : 'transform 500ms var(--ease-drawer)';
+    scrim.style.transition = reduce ? 'opacity 200ms ease' : 'opacity 500ms var(--ease-drawer)';
+    paint(0);
+  } else {
+    sheet.style.transform=''; scrim.style.transition=''; scrim.style.opacity=1;
+  }
+}
+function closeSheet(instant){
+  sheetOpen=false; sheet.classList.remove('open'); scrim.style.pointerEvents='none'; stopSpring();
+  if (instant){ sheet.style.transition='none'; scrim.style.transition='none'; sheet.style.transform=''; scrim.style.opacity=0; return; }
+  if (isAfter()){
+    sheet.style.transition='transform 300ms var(--ease-drawer)'; scrim.style.transition='opacity 300ms var(--ease-drawer)';
+    paint(H()+20);
+  } else { sheet.style.transform=''; scrim.style.opacity=0; }
+}
+$('#sh-x').addEventListener('click',()=>closeSheet());
+scrim.addEventListener('click',()=>closeSheet());
+addEventListener('keydown',e=>{ if(e.key==='Escape'&&sheetOpen) closeSheet(); });
+
+// glisser : phase SUIVI 1:1, puis phase RELÂCHÉ (ressort + vitesse)
+let drag=null;
+sheet.addEventListener('pointerdown',e=>{
+  if (!isAfter() || !sheetOpen) return;
+  if (e.target.closest('button') && !e.target.closest('.grab')) return;
+  if (drag) return;                         // un seul doigt
+  stopSpring(); const y0=currentY(); sheet.style.transition='none'; scrim.style.transition='none'; paint(y0);
+  drag={id:e.pointerId,sy:e.clientY,y0,pts:[[e.timeStamp,e.clientY]]};
+  sheet.setPointerCapture(e.pointerId);
+});
+sheet.addEventListener('pointermove',e=>{
+  if (!drag||e.pointerId!==drag.id) return;
+  let d=drag.y0+(e.clientY-drag.sy);
+  if (d<0) d=-Math.pow(-d,0.72);           // élastique vers le haut : on résiste, sans mur
+  paint(d); drag.pts.push([e.timeStamp,e.clientY]); if(drag.pts.length>6) drag.pts.shift();
+});
+function endDrag(e){
+  if (!drag||e.pointerId!==drag.id) return;
+  const p=drag.pts, a=p[0], b=p[p.length-1]; const vel = b[0]>a[0] ? (b[1]-a[1])/(b[0]-a[0]) : 0; // px/ms
+  drag=null;
+  if (y > H()*0.4 || vel > 0.45){ sheetOpen=false; sheet.classList.remove('open'); scrim.style.pointerEvents='none'; spring(H()+20, Math.max(vel,0.6)); }
+  else spring(0, vel);
+}
+sheet.addEventListener('pointerup',endDrag); sheet.addEventListener('pointercancel',endDrag);
+
+// onglets de période : copie découpée par clip-path
+const hiTabs=$('#tabs .row.hi');
+function setPeriod(i,anim=true){
+  period=i;
+  const l=(i*100/3).toFixed(3), r=(100-(i+1)*100/3).toFixed(3);
+  if(!anim){hiTabs.style.transition='none'; requestAnimationFrame(()=>hiTabs.style.transition='');}
+  hiTabs.style.clipPath=`inset(0 ${r}% 0 ${l}% round 10px)`;
+  document.querySelectorAll('#tabs .row:not(.hi) button').forEach((b,j)=>b.classList.toggle('on',j===i));
+  const d=TRUCKS[cur??0].d[i];
+  d.forEach((v,j)=>{ const el=$('#s'+j); el.textContent=v.toLocaleString('fr-FR'); if(anim&&isAfter()){el.classList.remove('swap'); void el.offsetWidth; el.classList.add('swap');} });
+}
+document.querySelectorAll('#tabs .row:not(.hi) button').forEach(b=>b.addEventListener('click',()=>setPeriod(+b.dataset.i)));
+
+// maintenir pour annuler : linéaire pendant l'appui (le temps passe), retour rapide au relâché
+const hold=$('#hold'); let holdT=0;
+hold.addEventListener('pointerdown',e=>{ if(!isAfter())return; hold.classList.add('down'); clearTimeout(holdT);
+  holdT=setTimeout(()=>{ hold.classList.remove('down'); toast('alert','Trajet annulé',`${TRUCKS[cur].n} · le chauffeur est prévenu`); },1400); });
+['pointerup','pointerleave','pointercancel'].forEach(ev=>hold.addEventListener(ev,()=>{ hold.classList.remove('down'); clearTimeout(holdT); }));
+hold.addEventListener('click',()=>{ if(!isAfter()) toast('alert','Trajet annulé',`${TRUCKS[cur].n} · le chauffeur est prévenu`); });
+hold.addEventListener('contextmenu',e=>e.preventDefault());
+
+// ---------- toasts façon Sonner ----------
+const tbox=$('#toasts'), toasts=[];
+function layout(){
+  if(!isAfter()) return;
+  toasts.forEach((t,i)=>{ if(t.drag) return; const k=toasts.length-1-i;
+    t.el.style.zIndex=100-k; t.el.style.opacity = k>2?0:1;
+    t.el.style.transform = t.gone ? 'translateY(120%)' : `translateY(${-k*12}px) scale(${1-k*0.05})`; });
+}
+function toast(kind,title,sub){
+  const el=document.createElement('div'); el.className='toast';
+  el.innerHTML=`<span class="ti" style="background:${kind==='alert'?'var(--red)':'var(--blue)'}">${kind==='alert'?IC.x:IC.bell}</span><div><b>${title}</b><small>${sub}</small></div>`;
+  const t={el,gone:false}; tbox.appendChild(el);
+  if(isAfter()){
+    el.style.transform='translateY(120%)'; el.style.opacity=0; toasts.push(t); void el.offsetWidth; layout();
+    // glisser vers le bas pour fermer (même axe que l'entrée)
+    el.addEventListener('pointerdown',e=>{ t.drag={sy:e.clientY,st:e.timeStamp}; el.classList.add('dragging'); el.setPointerCapture(e.pointerId); });
+    el.addEventListener('pointermove',e=>{ if(!t.drag)return; let d=e.clientY-t.drag.sy; if(d<0) d=-Math.pow(-d,0.6); el.style.transform=`translateY(${d}px)`; t.drag.d=d; });
+    const up=e=>{ if(!t.drag)return; const d=t.drag.d||0, v=d/Math.max(1,e.timeStamp-t.drag.st); t.drag=null; el.classList.remove('dragging');
+      if(d>40||v>0.11) remove(t); else layout(); };
+    el.addEventListener('pointerup',up); el.addEventListener('pointercancel',up);
+    t.timer=setTimeout(()=>remove(t),4000);
+  } else { toasts.push(t); setTimeout(()=>el.remove(),4000); }
+}
+function remove(t){ if(t.gone)return; t.gone=true; clearTimeout(t.timer); t.el.style.transform='translateY(120%)'; t.el.style.opacity=0;
+  setTimeout(()=>{ t.el.remove(); const i=toasts.indexOf(t); if(i>=0) toasts.splice(i,1); layout(); },400); layout(); }
+document.addEventListener('visibilitychange',()=>{ /* minuteurs suspendus quand l'onglet est caché */
+  toasts.forEach(t=>{ if(document.hidden) clearTimeout(t.timer); else if(!t.gone) t.timer=setTimeout(()=>remove(t),4000); }); });
+$('#ping').addEventListener('click',()=>toast('ok','Rappel envoyé',`${TRUCKS[cur].n} · ${new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}`));
+</script>
+</body>
+</html>
