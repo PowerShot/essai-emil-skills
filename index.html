@@ -140,6 +140,7 @@ body.after .stat .v.swap{animation:swap 220ms var(--ease-out)}
 body.after .hold .fill{transition:clip-path 200ms var(--ease-out)}
 body.after .hold.down .fill{clip-path:inset(0 0 0 0);transition:clip-path 1.4s linear}
 body.before .hold .fill{display:none}
+.lb-b{display:none} body.before .lb-a{display:none} body.before .lb-b{display:inline} body.before .hint{display:none}
 .hint{font-size:11.5px;color:var(--ink3);text-align:center;margin-top:2px}
 
 /* modale "avant" : centrée, scale(0), ease-in */
@@ -150,15 +151,15 @@ body.before .sheet .grab{visibility:hidden}
 body.before .scrim{transition:all 400ms ease-in}
 
 /* ---------- toasts ---------- */
-.toasts{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 18px);z-index:60;display:flex;justify-content:center;pointer-events:none}
-.toast{position:absolute;bottom:0;width:min(360px,calc(100% - 32px));background:#fff;border-radius:14px;padding:12px 14px;
+.toasts{position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top) + 10px);z-index:60;display:flex;justify-content:center;pointer-events:none}
+.toast{position:absolute;top:0;transform-origin:50% 100%;width:min(360px,calc(100% - 32px));background:#fff;border-radius:14px;padding:12px 14px;
   box-shadow:0 0 0 1px rgba(13,18,32,.06),0 8px 26px -8px rgba(13,18,32,.28);display:flex;gap:10px;align-items:center;font-size:13.5px;pointer-events:auto;touch-action:none}
 .toast .ti{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;color:#fff;flex:none}
 .toast .ti svg{width:15px;height:15px}
 .toast small{display:block;color:var(--ink2);font-size:12px}
 body.after .toast{transition:transform 400ms ease,opacity 400ms ease}
 body.after .toast.dragging{transition:none}
-body.before .toasts{top:calc(env(safe-area-inset-top) + 12px);bottom:auto;flex-direction:column;align-items:center;gap:8px}
+body.before .toasts{flex-direction:column;align-items:center;gap:8px}
 body.before .toast{position:relative;animation:tBad 300ms ease-in}
 @keyframes tBad{from{transform:translateY(-120%) scale(0)}}
 
@@ -208,7 +209,7 @@ body.before .toast{position:relative;animation:tBad 300ms ease-in}
       <li><span class="ix">3</span><div><span class="k">Fiche</span> · <span class="bf">modale qui gonfle du centre</span> → <span class="af">feuille iOS, suit le doigt, se jette vers le bas</span></div></li>
       <li><span class="ix">4</span><div><span class="k">Onglets</span> · <span class="bf">couleur qui bave</span> → <span class="af">pastille découpée, couleurs nettes</span></div></li>
       <li><span class="ix">5</span><div><span class="k">Action risquée</span> · <span class="bf">un clic suffit</span> → <span class="af">maintenir 1,4 s, relâcher annule vite</span></div></li>
-      <li><span class="ix">6</span><div><span class="k">Notifications</span> · <span class="bf">tombent du haut, s'empilent</span> → <span class="af">pile façon Sonner, glisser vers le bas pour fermer</span></div></li>
+      <li><span class="ix">6</span><div><span class="k">Notifications</span> · <span class="bf">tombent du haut, s'empilent</span> → <span class="af">pile façon Sonner, glisser vers le haut pour fermer</span></div></li>
     </ul>
   </div>
   <p class="foot">Données inventées. Règles : <a href="https://github.com/emilkowalski/skills" rel="noopener">github.com/emilkowalski/skills</a> (emil-design-eng, gestures, animate).</p>
@@ -234,7 +235,7 @@ body.before .toast{position:relative;animation:tBad 300ms ease-in}
   <div class="tl" id="tl"></div>
   <div class="actions">
     <button class="btn pri press" id="ping"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3a5 5 0 0 0-5 5v3l-1.5 2.5h13L15 11V8a5 5 0 0 0-5-5zM8.5 16a1.6 1.6 0 0 0 3 0"/></svg>Envoyer un rappel au chauffeur</button>
-    <button class="btn hold press" id="hold"><span>Maintenir pour annuler le trajet</span><span class="fill" aria-hidden="true">Maintenir pour annuler le trajet</span></button>
+    <button class="btn hold press" id="hold"><span class="lb-a">Maintenir pour annuler le trajet</span><span class="lb-b">Annuler le trajet</span><span class="fill" aria-hidden="true">Maintenir pour annuler le trajet</span></button>
     <div class="hint" id="hint">Glissez la fiche vers le bas pour la fermer</div>
   </div>
 </section>
@@ -382,24 +383,24 @@ function layout(){
   if(!isAfter()) return;
   toasts.forEach((t,i)=>{ if(t.drag) return; const k=toasts.length-1-i;
     t.el.style.zIndex=100-k; t.el.style.opacity = k>2?0:1;
-    t.el.style.transform = t.gone ? 'translateY(120%)' : `translateY(${-k*12}px) scale(${1-k*0.05})`; });
+    t.el.style.transform = t.gone ? 'translateY(-130%)' : `translateY(${k*10}px) scale(${1-k*0.05})`; });
 }
 function toast(kind,title,sub){
   const el=document.createElement('div'); el.className='toast';
   el.innerHTML=`<span class="ti" style="background:${kind==='alert'?'var(--red)':'var(--blue)'}">${kind==='alert'?IC.x:IC.bell}</span><div><b>${title}</b><small>${sub}</small></div>`;
   const t={el,gone:false}; tbox.appendChild(el);
   if(isAfter()){
-    el.style.transform='translateY(120%)'; el.style.opacity=0; toasts.push(t); void el.offsetWidth; layout();
-    // glisser vers le bas pour fermer (même axe que l'entrée)
+    el.style.transform='translateY(-130%)'; el.style.opacity=0; toasts.push(t); void el.offsetWidth; layout();
+    // glisser vers le haut pour fermer (même axe que l'entrée)
     el.addEventListener('pointerdown',e=>{ t.drag={sy:e.clientY,st:e.timeStamp}; el.classList.add('dragging'); el.setPointerCapture(e.pointerId); });
-    el.addEventListener('pointermove',e=>{ if(!t.drag)return; let d=e.clientY-t.drag.sy; if(d<0) d=-Math.pow(-d,0.6); el.style.transform=`translateY(${d}px)`; t.drag.d=d; });
-    const up=e=>{ if(!t.drag)return; const d=t.drag.d||0, v=d/Math.max(1,e.timeStamp-t.drag.st); t.drag=null; el.classList.remove('dragging');
+    el.addEventListener('pointermove',e=>{ if(!t.drag)return; let d=e.clientY-t.drag.sy; if(d>0) d=Math.pow(d,0.6); el.style.transform=`translateY(${d}px)`; t.drag.d=d; });
+    const up=e=>{ if(!t.drag)return; const d=-(t.drag.d||0), v=d/Math.max(1,e.timeStamp-t.drag.st); t.drag=null; el.classList.remove('dragging');
       if(d>40||v>0.11) remove(t); else layout(); };
     el.addEventListener('pointerup',up); el.addEventListener('pointercancel',up);
     t.timer=setTimeout(()=>remove(t),4000);
   } else { toasts.push(t); setTimeout(()=>el.remove(),4000); }
 }
-function remove(t){ if(t.gone)return; t.gone=true; clearTimeout(t.timer); t.el.style.transform='translateY(120%)'; t.el.style.opacity=0;
+function remove(t){ if(t.gone)return; t.gone=true; clearTimeout(t.timer); t.el.style.transform='translateY(-130%)'; t.el.style.opacity=0;
   setTimeout(()=>{ t.el.remove(); const i=toasts.indexOf(t); if(i>=0) toasts.splice(i,1); layout(); },400); layout(); }
 document.addEventListener('visibilitychange',()=>{ /* minuteurs suspendus quand l'onglet est caché */
   toasts.forEach(t=>{ if(document.hidden) clearTimeout(t.timer); else if(!t.gone) t.timer=setTimeout(()=>remove(t),4000); }); });
